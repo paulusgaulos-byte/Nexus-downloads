@@ -16,6 +16,10 @@ main{max-width:850px;margin:auto;padding:35px 20px}
 input{width:100%;padding:16px;border:1px solid #343640;border-radius:10px;background:#1c1e26;color:white;font-size:15px;outline:none}
 h2{font-size:19px;margin:35px 0 18px}
 .apps{display:grid;gap:14px}
+.tabs{display:flex;gap:10px;margin:26px 0 18px}
+.tab-btn{flex:1;padding:13px;border:1px solid #343640;border-radius:10px;background:#1b1d25;color:#ddd;font-size:15px;font-weight:bold;cursor:pointer}
+.tab-btn.active{background:#a78bfa;border-color:#a78bfa;color:#15121e}
+
 .app{background:#1b1d25;border:1px solid #292b35;border-radius:13px;padding:17px;display:flex;align-items:center;gap:14px}
 .app-icon{width:52px;height:52px;flex-shrink:0;border-radius:13px;background:#30313e;display:grid;place-items:center;font-size:21px;font-weight:bold;color:#c4b5fd}
 .info{flex:1;min-width:0}.info h3{margin:0 0 6px}
@@ -37,11 +41,15 @@ footer{text-align:center;color:#777;padding:30px 15px;font-size:12px}
 <body>
 <header><div class="logo">NEXUS<span>.</span></div><small>DOWNLOADS</small></header>
 <main>
-<section class="intro"><h1>Seus aplicativos.<br>Em um só lugar.</h1><p>Encontre seus aplicativos favoritos.</p></section>
-<input id="search" type="search" placeholder="Pesquisar aplicativos..." aria-label="Pesquisar aplicativos">
+<section class="intro"><h1>Seus aplicativos.<br>Em um só lugar.</h1><p>Encontre seus aplicativos e jogos favoritos.</p></section>
+<nav class="tabs" role="tablist" aria-label="Categorias">
+<button class="tab-btn active" id="appsTab" type="button" role="tab" aria-selected="true" aria-controls="appsPanel">Apps</button>
+<button class="tab-btn" id="gamesTab" type="button" role="tab" aria-selected="false" aria-controls="gamesPanel">Jogos</button>
+</nav>
+<section id="appsPanel" role="tabpanel" aria-labelledby="appsTab">
+<input id="appsSearch" type="search" placeholder="Pesquisar aplicativos..." aria-label="Pesquisar aplicativos">
 <h2>Aplicativos disponíveis</h2>
-<article class="app" data-name="kick lite transmissões lives streaming"><div class="app-icon">K</div><div class="info"><h3>Kick Lite</h3><p>Plataforma de transmissões ao vivo em versão leve.</p><span class="version">Versão 2.5</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/Aj5/Kick_Lite_v2.5_1796866644543.apk">Baixar APK</a></article>
-<article class="app" data-name="neon rush jogo plataforma arcade"><div class="app-icon">N</div><div class="info"><h3>NEON RUSH</h3><p>Jogo de plataforma com fases, obstáculos e desafios.</p><span class="version">Versão 2.7.9</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/G/Neon_Rush_v2.7.9_1797076517995.apk">Baixar APK</a></article>
+<div class="apps" id="appsList"><article class="app" data-name="kick lite transmissões lives streaming"><div class="app-icon">K</div><div class="info"><h3>Kick Lite</h3><p>Plataforma de transmissões ao vivo em versão leve.</p><span class="version">Versão 2.5</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/Aj5/Kick_Lite_v2.5_1796866644543.apk">Baixar APK</a></article>
 <article class="app" data-name="twitch lite transmissões lives jogos"><div class="app-icon">T</div><div class="info"><h3>Twitch Lite</h3><p>Assista a transmissões ao vivo e conteúdos de jogos.</p><span class="version">Versão 1.07</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V.107/Twitch.Lite.apk">Baixar APK</a></article>
 <article class="app" data-name="ifood lite comida delivery restaurantes"><div class="app-icon">iF</div><div class="info"><h3>iFood Lite</h3><p>Aplicativo de delivery de comidas em versão leve.</p><span class="version">Versão 1.0</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/U/iFoodLite.apk">Baixar APK</a></article>
 <article class="app" data-name="facebook lite rede social mensagens"><div class="app-icon">F</div><div class="info"><h3>Facebook Lite</h3><p>Versão leve do Facebook, com menor consumo de recursos.</p><span class="version">Versão 3.4.5</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/Face/FacebookLiteLcsb.apk">Baixar APK</a></article>
@@ -51,87 +59,120 @@ footer{text-align:center;color:#777;padding:30px 15px;font-size:12px}
 <article class="app" data-name="nexus browser navegador internet"><div class="app-icon">N</div><div class="info"><h3>Nexus Browser</h3><p>Navegador desenvolvido para uma experiência simples e leve.</p><span class="version">Versão 2</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V1.06/Nexus.Browser.apk">Baixar APK</a></article>
 <article class="app" data-name="spotify lite música downloads"><div class="app-icon">S</div><div class="info"><h3>Spotify Lite</h3><p>Aplicativo de música em versão Lite.</p><span class="version">Versão 3.76</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V1.05/spotifylitelcsb.apk">Baixar APK</a></article>
 <article class="app" data-name="playstore usa menos espaço downloads"><div class="app-icon">P</div><div class="info"><h3>Play Store (Lite)</h3><p>Aviso, Desinstale sua playstore oficial.</p><span class="version">Versão 0.654.45</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V1.02/Play_Store_v0654.45_1795371808070.apk">Baixar APK</a></article>
-<article class="app" data-name="tabuleiro online jogos xadrez"><div class="app-icon">T</div><div class="info"><h3>Tabuleiro Online</h3><p>Jogue online com outras pessoas.</p><span class="version">Versão 0.94.1</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V1.03/Tabuleiro_Online_v0.94.1_1795537262801.apk">Baixar APK</a></article>
 <article class="app" data-name="nexus store nexus downloads loja aplicativos"><div class="app-icon">N</div><div class="info"><h3>Nexus Store</h3><p>Loja de aplicativos da Nexus.</p><span class="version">Versão 1.2</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V1.001/Nexus_Store_v1.2_1795358538130.apk">Baixar APK</a></article>
 <article class="app" data-name="youtube que usa menos espaço"><div class="app-icon">Y</div><div class="info"><h3>YouTube (Lite)</h3><p>YouTube que usa menos espaço no seu aparelho.</p><span class="version">Versão 2.4</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V.1.0/Youtube_v8.49.9_1796309255328.apk">Baixar APK</a></article>
 <article class="app" data-name="google lite google leve aplicativo"><div class="app-icon">G</div><div class="info"><h3>Google Lite</h3><p>Aplicativo Google em versão Lite.</p><span class="version">Versão V2.1</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/1.0/Google.apk">Baixar APK</a></article>
 <article class="app" data-name="chatgpt lite inteligência artificial"><div class="app-icon">GPT</div><div class="info"><h3>ChatGPT Lite</h3><p>Acesse o ChatGPT pelo Android.</p><span class="version">Versão V1.0</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/Chat/Chat_Gpt.apk">Baixar APK</a></article>
 <article class="app" data-name="github lite github desenvolvedor"><div class="app-icon">G</div><div class="info"><h3>GitHub Lite</h3><p>Versão leve do GitHub para Android.</p><span class="version">Versão 3.5.1</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V1.01/Github__Lite__v3.5.1_1795193713360.apk">Baixar APK</a></article>
 <article class="app" data-name="rede canais entretenimento"><div class="app-icon">RC</div><div class="info"><h3>Rede Canais</h3><p>Aplicativo de entretenimento.</p><span class="version">Versão V1.0</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V1.0/Rede_Canais_v583.43_1794751882149.apk">Baixar APK</a></article>
-<article class="app" data-name="mcpe dl lite minecraft"><div class="app-icon">MC</div><div class="info"><h3>MCPE DL Lite</h3><p>Aplicativo para Minecraft PE.</p><span class="version">Versão V1.0</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V1/McpeDL_v1.79_1794752905555.apk">Baixar APK</a></article>
 <article class="app" data-name="discord comunicação mensagens"><div class="app-icon">D</div><div class="info"><h3>Discord Lite</h3><p>Aplicativo de comunicação e comunidades.</p><span class="version">Versão 1.4</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V1.04/Discord_v1.4_1795715383098.apk">Baixar APK</a></article>
 <article class="app" data-name="whatsapp lite conversa lite mensagens comunicação"><div class="app-icon">WL</div><div class="info"><h3>WhatsApp Lite</h3><p>Aplicativo de mensagens leve, desenvolvido como Conversa Lite.</p><span class="version">Versão 1.1.8</span></div><a class="download" data-copy-key="whatsapp-lite" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V1.00/Whatsapp_Lite_v1.1.8_1795193982408.apk">Baixar APK</a></article>
 <article class="app" data-name="google chrome navegador"><div class="app-icon">C</div><div class="info"><h3>Google Chrome</h3><p>Navegador de internet</p></div><a class="download" href="https://play.google.com/store/apps/details?id=com.android.chrome" target="_blank" rel="noopener noreferrer">Baixar</a></article>
 <article class="app" data-name="vlc player vídeo música"><div class="app-icon">V</div><div class="info"><h3>VLC</h3><p>Reprodutor de mídia</p></div><a class="download" href="https://play.google.com/store/apps/details?id=org.videolan.vlc" target="_blank" rel="noopener noreferrer">Baixar</a></article>
-<article class="app" data-name="whatsapp mensagens comunicação"><div class="app-icon">W</div><div class="info"><h3>WhatsApp</h3><p>Aplicativo de mensagens</p></div><a class="download" href="https://play.google.com/store/apps/details?id=com.whatsapp" target="_blank" rel="noopener noreferrer">Baixar</a></article>
+<article class="app" data-name="whatsapp mensagens comunicação"><div class="app-icon">W</div><div class="info"><h3>WhatsApp</h3><p>Aplicativo de mensagens</p></div><a class="download" href="https://play.google.com/store/apps/details?id=com.whatsapp" target="_blank" rel="noopener noreferrer">Baixar</a></article></div>
+<nav class="pagination" id="appsPagination" aria-label="Paginação de aplicativos"></nav>
+<div class="page-status" id="appsStatus" aria-live="polite"></div>
 </section>
-<nav class="pagination" id="pagination" aria-label="Paginação"></nav>
-<div class="page-status" id="pageStatus" aria-live="polite"></div>
+<section id="gamesPanel" role="tabpanel" aria-labelledby="gamesTab" hidden>
+<input id="gamesSearch" type="search" placeholder="Pesquisar jogos..." aria-label="Pesquisar jogos">
+<h2>Jogos disponíveis</h2>
+<div class="apps" id="gamesList"><article class="app" data-name="neon rush jogo plataforma arcade"><div class="app-icon">N</div><div class="info"><h3>NEON RUSH</h3><p>Jogo de plataforma com fases, obstáculos e desafios.</p><span class="version">Versão 2.7.9</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/G/Neon_Rush_v2.7.9_1797076517995.apk">Baixar APK</a></article>
+<article class="app" data-name="tabuleiro online jogos xadrez"><div class="app-icon">T</div><div class="info"><h3>Tabuleiro Online</h3><p>Jogue online com outras pessoas.</p><span class="version">Versão 0.94.1</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V1.03/Tabuleiro_Online_v0.94.1_1795537262801.apk">Baixar APK</a></article>
+<article class="app" data-name="mcpe dl lite minecraft"><div class="app-icon">MC</div><div class="info"><h3>MCPE DL Lite</h3><p>Aplicativo para Minecraft PE.</p><span class="version">Versão V1.0</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V1/McpeDL_v1.79_1794752905555.apk">Baixar APK</a></article></div>
+<nav class="pagination" id="gamesPagination" aria-label="Paginação de jogos"></nav>
+<div class="page-status" id="gamesStatus" aria-live="polite"></div>
+</section>
 </main>
 <footer>NEXUS DOWNLOADS © 2026<p>Distribuição de aplicativos</p></footer>
 <div id="copyToast" class="toast" role="status" aria-live="polite" hidden></div>
 <script>
-const search = document.getElementById("search");
-const appCards = Array.from(document.querySelectorAll(".app"));
-const pagination = document.getElementById("pagination");
-const pageStatus = document.getElementById("pageStatus");
 const perPage = 10;
-let currentPage = 1;
-let filteredApps = appCards.slice();
 
-function renderPagination() {
-  const totalPages = Math.max(1, Math.ceil(filteredApps.length / perPage));
-  if (currentPage > totalPages) currentPage = totalPages;
+function setupCategory(listId, searchId, paginationId, statusId, label) {
+  const list = document.getElementById(listId);
+  const search = document.getElementById(searchId);
+  const pagination = document.getElementById(paginationId);
+  const pageStatus = document.getElementById(statusId);
+  const cards = Array.from(list.querySelectorAll(".app"));
+  let currentPage = 1;
+  let filteredCards = cards.slice();
 
-  appCards.forEach(card => card.hidden = true);
-  const start = (currentPage - 1) * perPage;
-  filteredApps.slice(start, start + perPage).forEach(card => card.hidden = false);
+  function renderPagination() {
+    const totalPages = Math.max(1, Math.ceil(filteredCards.length / perPage));
+    if (currentPage > totalPages) currentPage = totalPages;
 
-  pagination.innerHTML = "";
-  const previous = document.createElement("button");
-  previous.className = "page-btn";
-  previous.textContent = "‹";
-  previous.setAttribute("aria-label", "Página anterior");
-  previous.disabled = currentPage === 1;
-  previous.addEventListener("click", () => { currentPage--; renderPagination(); });
-  pagination.appendChild(previous);
+    cards.forEach(card => card.hidden = true);
+    const start = (currentPage - 1) * perPage;
+    filteredCards.slice(start, start + perPage).forEach(card => card.hidden = false);
 
-  for (let page = 1; page <= totalPages; page++) {
-    const button = document.createElement("button");
-    button.className = "page-btn" + (page === currentPage ? " active" : "");
-    button.textContent = page;
-    button.setAttribute("aria-label", "Página " + page);
-    button.setAttribute("aria-current", page === currentPage ? "page" : "false");
-    button.addEventListener("click", () => { currentPage = page; renderPagination(); });
-    pagination.appendChild(button);
+    pagination.innerHTML = "";
+    const addButton = (text, ariaLabel, disabled, handler, active = false) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "page-btn" + (active ? " active" : "");
+      button.textContent = text;
+      button.setAttribute("aria-label", ariaLabel);
+      button.disabled = disabled;
+      button.addEventListener("click", handler);
+      pagination.appendChild(button);
+    };
+
+    addButton("‹", "Página anterior", currentPage === 1, () => {
+      currentPage--;
+      renderPagination();
+    });
+
+    for (let page = 1; page <= totalPages; page++) {
+      addButton(String(page), "Página " + page, false, () => {
+        currentPage = page;
+        renderPagination();
+      }, page === currentPage);
+    }
+
+    addButton("›", "Próxima página", currentPage === totalPages, () => {
+      currentPage++;
+      renderPagination();
+    });
+
+    const shownStart = filteredCards.length ? start + 1 : 0;
+    const shownEnd = Math.min(start + perPage, filteredCards.length);
+    pageStatus.textContent = filteredCards.length
+      ? `Mostrando ${shownStart}–${shownEnd} de ${filteredCards.length} ${label}`
+      : `Nenhum ${label === "jogos" ? "jogo" : "aplicativo"} encontrado.`;
+    pagination.hidden = totalPages <= 1;
   }
 
-  const next = document.createElement("button");
-  next.className = "page-btn";
-  next.textContent = "›";
-  next.setAttribute("aria-label", "Próxima página");
-  next.disabled = currentPage === totalPages;
-  next.addEventListener("click", () => { currentPage++; renderPagination(); });
-  pagination.appendChild(next);
+  search.addEventListener("input", () => {
+    const term = search.value.toLowerCase().trim();
+    filteredCards = cards.filter(card =>
+      (card.dataset.name + " " + card.innerText).toLowerCase().includes(term)
+    );
+    currentPage = 1;
+    renderPagination();
+  });
 
-  const shownStart = filteredApps.length ? start + 1 : 0;
-  const shownEnd = Math.min(start + perPage, filteredApps.length);
-  pageStatus.textContent = filteredApps.length
-    ? `Mostrando ${shownStart}–${shownEnd} de ${filteredApps.length} aplicativos`
-    : "Nenhum aplicativo encontrado.";
-  pagination.hidden = totalPages <= 1;
+  renderPagination();
 }
 
-search.addEventListener("input", () => {
-  const term = search.value.toLowerCase().trim();
-  filteredApps = appCards.filter(card =>
-    (card.dataset.name + " " + card.innerText).toLowerCase().includes(term)
-  );
-  currentPage = 1;
-  renderPagination();
-});
+setupCategory("appsList", "appsSearch", "appsPagination", "appsStatus", "aplicativos");
+setupCategory("gamesList", "gamesSearch", "gamesPagination", "gamesStatus", "jogos");
 
-renderPagination();
+const appsTab = document.getElementById("appsTab");
+const gamesTab = document.getElementById("gamesTab");
+const appsPanel = document.getElementById("appsPanel");
+const gamesPanel = document.getElementById("gamesPanel");
+
+function activateTab(showApps) {
+  appsPanel.hidden = !showApps;
+  gamesPanel.hidden = showApps;
+  appsTab.classList.toggle("active", showApps);
+  gamesTab.classList.toggle("active", !showApps);
+  appsTab.setAttribute("aria-selected", String(showApps));
+  gamesTab.setAttribute("aria-selected", String(!showApps));
+}
+
+appsTab.addEventListener("click", () => activateTab(true));
+gamesTab.addEventListener("click", () => activateTab(false));
 
 // Mantém a cópia da chave publicável nos botões que apontam para arquivos APK.
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_pc4H2wBuVdxLl1hWHSRmyg_1mza335m";
