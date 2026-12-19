@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -19,7 +20,6 @@ h2{font-size:19px;margin:35px 0 18px}
 .tabs{display:flex;gap:10px;margin:26px 0 18px}
 .tab-btn{flex:1;padding:13px;border:1px solid #343640;border-radius:10px;background:#1b1d25;color:#ddd;font-size:15px;font-weight:bold;cursor:pointer}
 .tab-btn.active{background:#a78bfa;border-color:#a78bfa;color:#15121e}
-
 .app{background:#1b1d25;border:1px solid #292b35;border-radius:13px;padding:17px;display:flex;align-items:center;gap:14px}
 .app-icon{width:52px;height:52px;flex-shrink:0;border-radius:13px;background:#30313e;display:grid;place-items:center;font-size:21px;font-weight:bold;color:#c4b5fd}
 .info{flex:1;min-width:0}.info h3{margin:0 0 6px}
@@ -49,7 +49,8 @@ footer{text-align:center;color:#777;padding:30px 15px;font-size:12px}
 <section id="appsPanel" role="tabpanel" aria-labelledby="appsTab">
 <input id="appsSearch" type="search" placeholder="Pesquisar aplicativos..." aria-label="Pesquisar aplicativos">
 <h2>Aplicativos disponíveis</h2>
-<div class="apps" id="appsList"><article class="app" data-name="kick lite transmissões lives streaming"><div class="app-icon">K</div><div class="info"><h3>Kick Lite</h3><p>Plataforma de transmissões ao vivo em versão leve.</p><span class="version">Versão 2.5</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/Aj5/Kick_Lite_v2.5_1796866644543.apk">Baixar APK</a></article>
+<div class="apps" id="appsList">
+<article class="app" data-name="kick lite transmissões lives streaming"><div class="app-icon">K</div><div class="info"><h3>Kick Lite</h3><p>Plataforma de transmissões ao vivo em versão leve.</p><span class="version">Versão 2.5</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/Aj5/Kick_Lite_v2.5_1796866644543.apk">Baixar APK</a></article>
 <article class="app" data-name="twitch lite transmissões lives jogos"><div class="app-icon">T</div><div class="info"><h3>Twitch Lite</h3><p>Assista a transmissões ao vivo e conteúdos de jogos.</p><span class="version">Versão 1.07</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V.107/Twitch.Lite.apk">Baixar APK</a></article>
 <article class="app" data-name="ifood lite comida delivery restaurantes"><div class="app-icon">iF</div><div class="info"><h3>iFood Lite</h3><p>Aplicativo de delivery de comidas em versão leve.</p><span class="version">Versão 1.0</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/U/iFoodLite.apk">Baixar APK</a></article>
 <article class="app" data-name="facebook lite rede social mensagens"><div class="app-icon">F</div><div class="info"><h3>Facebook Lite</h3><p>Versão leve do Facebook, com menor consumo de recursos.</p><span class="version">Versão 3.4.5</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/Face/FacebookLiteLcsb.apk">Baixar APK</a></article>
@@ -69,16 +70,22 @@ footer{text-align:center;color:#777;padding:30px 15px;font-size:12px}
 <article class="app" data-name="whatsapp lite conversa lite mensagens comunicação"><div class="app-icon">WL</div><div class="info"><h3>WhatsApp Lite</h3><p>Aplicativo de mensagens leve, desenvolvido como Conversa Lite.</p><span class="version">Versão 1.1.8</span></div><a class="download" data-copy-key="whatsapp-lite" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V1.00/Whatsapp_Lite_v1.1.8_1795193982408.apk">Baixar APK</a></article>
 <article class="app" data-name="google chrome navegador"><div class="app-icon">C</div><div class="info"><h3>Google Chrome</h3><p>Navegador de internet</p></div><a class="download" href="https://play.google.com/store/apps/details?id=com.android.chrome" target="_blank" rel="noopener noreferrer">Baixar</a></article>
 <article class="app" data-name="vlc player vídeo música"><div class="app-icon">V</div><div class="info"><h3>VLC</h3><p>Reprodutor de mídia</p></div><a class="download" href="https://play.google.com/store/apps/details?id=org.videolan.vlc" target="_blank" rel="noopener noreferrer">Baixar</a></article>
-<article class="app" data-name="whatsapp mensagens comunicação"><div class="app-icon">W</div><div class="info"><h3>WhatsApp</h3><p>Aplicativo de mensagens</p></div><a class="download" href="https://play.google.com/store/apps/details?id=com.whatsapp" target="_blank" rel="noopener noreferrer">Baixar</a></article></div>
+<article class="app" data-name="whatsapp mensagens comunicação"><div class="app-icon">W</div><div class="info"><h3>WhatsApp</h3><p>Aplicativo de mensagens</p></div><a class="download" href="https://play.google.com/store/apps/details?id=com.whatsapp" target="_blank" rel="noopener noreferrer">Baixar</a></article>
+<article class="app" data-name="mcpe dl lite minecraft"><div class="app-icon">MC</div><div class="info"><h3>MCPE DL Lite</h3><p>Aplicativo para Minecraft PE.</p><span class="version">Versão V1.0</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V1/McpeDL_v1.79_1794752905555.apk">Baixar APK</a></article>
+</div>
 <nav class="pagination" id="appsPagination" aria-label="Paginação de aplicativos"></nav>
 <div class="page-status" id="appsStatus" aria-live="polite"></div>
 </section>
 <section id="gamesPanel" role="tabpanel" aria-labelledby="gamesTab" hidden>
 <input id="gamesSearch" type="search" placeholder="Pesquisar jogos..." aria-label="Pesquisar jogos">
 <h2>Jogos disponíveis</h2>
-<div class="apps" id="gamesList"><article class="app" data-name="neon rush jogo plataforma arcade"><div class="app-icon">N</div><div class="info"><h3>NEON RUSH</h3><p>Jogo de plataforma com fases, obstáculos e desafios.</p><span class="version">Versão 2.7.9</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/G/Neon_Rush_v2.7.9_1797076517995.apk">Baixar APK</a></article>
+<div class="apps" id="gamesList">
+<article class="app" data-name="neon rush jogo plataforma arcade"><div class="app-icon">N</div><div class="info"><h3>NEON RUSH</h3><p>Jogo de plataforma com fases, obstáculos e desafios.</p><span class="version">Versão 2.7.9</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/G/Neon_Rush_v2.7.9_1797076517995.apk">Baixar APK</a></article>
 <article class="app" data-name="tabuleiro online jogos xadrez"><div class="app-icon">T</div><div class="info"><h3>Tabuleiro Online</h3><p>Jogue online com outras pessoas.</p><span class="version">Versão 0.94.1</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V1.03/Tabuleiro_Online_v0.94.1_1795537262801.apk">Baixar APK</a></article>
-<article class="app" data-name="mcpe dl lite minecraft"><div class="app-icon">MC</div><div class="info"><h3>MCPE DL Lite</h3><p>Aplicativo para Minecraft PE.</p><span class="version">Versão V1.0</span></div><a class="download" href="https://github.com/paulusgaulos-byte/Nexus-downloads/releases/download/V1/McpeDL_v1.79_1794752905555.apk">Baixar APK</a></article></div>
+<article class="app" data-name="roblox jogo plataforma online"><div class="app-icon">R</div><div class="info"><h3>Roblox</h3><p>Jogue experiências criadas por outras pessoas.</p></div><a class="download" href="https://play.google.com/store/apps/details?id=com.roblox.client" target="_blank" rel="noopener noreferrer">Baixar</a></article>
+<article class="app" data-name="free fire jogo batalha"><div class="app-icon">FF</div><div class="info"><h3>Free Fire</h3><p>Jogo de ação e sobrevivência online.</p></div><a class="download" href="https://play.google.com/store/apps/details?id=com.dts.freefireth" target="_blank" rel="noopener noreferrer">Baixar</a></article>
+<article class="app" data-name="subway surfers jogo corrida"><div class="app-icon">S</div><div class="info"><h3>Subway Surfers</h3><p>Corra, desvie dos obstáculos e colete moedas.</p></div><a class="download" href="https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf" target="_blank" rel="noopener noreferrer">Baixar</a></article>
+</div>
 <nav class="pagination" id="gamesPagination" aria-label="Paginação de jogos"></nav>
 <div class="page-status" id="gamesStatus" aria-live="polite"></div>
 </section>
@@ -174,7 +181,6 @@ function activateTab(showApps) {
 appsTab.addEventListener("click", () => activateTab(true));
 gamesTab.addEventListener("click", () => activateTab(false));
 
-// Mantém a cópia da chave publicável nos botões que apontam para arquivos APK.
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_pc4H2wBuVdxLl1hWHSRmyg_1mza335m";
 const copyToast = document.getElementById("copyToast");
 function showCopyToast(message) {
